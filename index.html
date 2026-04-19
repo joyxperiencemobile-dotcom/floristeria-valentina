@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>La Floristería de Valentina | Ramos y Decoración Floral para Bodas en Elche</title>
+  <meta name="description" content="Floristería en Elche especializada en ramos personalizados y decoración floral para bodas, eventos y celebraciones. Servicio a domicilio. Llámanos: 635 46 16 51." />
+  <meta name="keywords" content="floristería Elche, ramos de novia Elche, decoración floral bodas Elche, flores Elche Alicante, floristería Valentina, ramos personalizados Elche" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.lafloristeriadevalentina.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="La Floristería de Valentina | Flores para Bodas y Eventos en Elche" />
+  <meta property="og:description" content="Ramos personalizados y decoración floral artesanal en Elche. Especialistas en bodas y eventos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       VARIABLES Y RESET
+    ========================================= */
+    :root {
+      --color-white: #FAFAF8;
+      --color-cream: #F5F0EB;
+      --color-cream-dark: #EDE6DC;
+      --color-green-light: #8B9D77;
+      --color-green: #5C7A4E;
+      --color-green-dark: #3D5A3E;
+      --color-text: #2C2C2C;
+      --color-text-muted: #7a7a7a;
+      --color-border: rgba(141, 157, 119, 0.25);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+
+      --transition: 0.4s ease;
+      --shadow-soft: 0 8px 40px rgba(44, 44, 44, 0.08);
+      --shadow-card: 0 2px 20px rgba(44, 44, 44, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background-color: var(--color-white);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================
+       TIPOGRAFÍA
+    ========================================= */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-green);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .ornament {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--color-green-light);
+      margin: 1.5rem 0;
+    }
+
+    /* =========================================
+       LAYOUT UTILITIES
+    ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 8rem 0;
+    }
+
+    .section--cream {
+      background-color: var(--color-cream);
+    }
+
+    .section--dark {
+      background-color: var(--color-green-dark);
+      color: var(--color-white);
+    }
+
+    /* Animate on scroll */
+    .animate {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-delay-1 { transition-delay: 0.1s; }
+    .animate-delay-2 { transition-delay: 0.2s; }
+    .animate-delay-3 { transition-delay: 0.3s; }
+    .animate-delay-4 { transition-delay: 0.4s; }
+    .animate-delay-5 { transition-delay: 0.5s; }
+    .animate-delay-6 { transition-delay: 0.6s; }
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(250, 250, 248, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      box-shadow: 0 1px 20px rgba(44, 44, 44, 0.08);
+    }
+
+    .navbar__logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--color-white);
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+
+    .navbar.scrolled .navbar__logo {
+      color: var(--color-green-dark);
+    }
+
+    .navbar__nav {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .navbar__nav a {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color var(--transition);
+    }
+
+    .navbar.scrolled .navbar__nav a {
+      color: var(--color-text);
+    }
+
+    .navbar__nav a:hover {
+      color: var(--color-green-light);
+    }
+
+    .navbar__menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .navbar__menu-btn span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--color-white);
+      transition: background var(--transition), transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .navbar.scrolled .navbar__menu-btn span {
+      background: var(--color-text);
+    }
+
+    .navbar__menu-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .navbar__menu-btn.open span:nth-child(2) { opacity: 0; }
+    .navbar__menu-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .navbar__mobile {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--color-white);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .navbar__mobile.open {
+      display: flex;
+    }
+
+    .navbar__mobile a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--color-green-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .navbar__mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--color-text);
+      font-family: var(--font-serif);
+      font-weight: 300;
+    }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+
+    .hero__bg img.loaded {
+      transform: scale(1);
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(28, 35, 24, 0.72) 0%,
+        rgba(28, 35, 24, 0.25) 50%,
+        rgba(28, 35, 24, 0.10) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2rem 7rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      color: var(--color-white);
+      line-height: 1.1;
+      max-width: 750px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 2.5rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1.5s ease 1.5s forwards;
+    }
+
+    .hero__scroll span {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      writing-mode: vertical-rl;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 50px;
+      background: rgba(255,255,255,0.4);
+      animation: lineDown 2s ease-in-out infinite;
+    }
+
+    @keyframes lineDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--color-green-dark);
+      color: var(--color-white);
+      border-color: var(--color-green-dark);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-green);
+      border-color: var(--color-green);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(61, 90, 62, 0.3);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-white);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn--outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline-dark {
+      background: transparent;
+      color: var(--color-green-dark);
+      border-color: var(--color-green-dark);
+    }
+
+    .btn--outline-dark:hover {
+      background: var(--color-green-dark);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .btn--white {
+      background: var(--color-white);
+      color: var(--color-green-dark);
+      border-color: var(--color-white);
+    }
+
+    .btn--white:hover {
+      background: var(--color-cream);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    /* =========================================
+       SOBRE NOSOTROS
+    ========================================= */
+    .about {
+      padding: 9rem 0;
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about__text {
+      padding-right: 2rem;
+    }
+
+    .about__text p {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.85;
+    }
+
+    .about__text p:last-of-type {
+      margin-bottom: 2.5rem;
+    }
+
+    .about__image {
+      position: relative;
+    }
+
+    .about__image-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+
+    .about__image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .about__image-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .about__image-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      width: 60%;
+      height: 60%;
+      border: 1px solid var(--color-green-light);
+      z-index: -1;
+    }
+
+    /* =========================================
+       STATS BAR
+    ========================================= */
+    .stats {
+      background: var(--color-green-dark);
+      padding: 4rem 0;
+    }
+
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stats__item {
+      padding: 1rem;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stats__item:last-child {
+      border-right: none;
+    }
+
+    .stats__number {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      color: var(--color-white);
+      font-weight: 300;
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats__label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* =========================================
+       SERVICIOS
+    ========================================= */
+    .services {
+      padding: 9rem 0;
+      background: var(--color-cream);
+    }
+
+    .services__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+
+    .services__header .ornament {
+      margin: 1.5rem auto;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: var(--color-white);
+      padding: 3rem 2.5rem;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-green-light);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card__number {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      color: var(--color-cream-dark);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .service-card h3 {
+      margin-bottom: 1.5rem;
+      color: var(--color-green-dark);
+      font-size: 1.4rem;
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-card ul li {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--color-border);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .service-card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--color-green-light);
+    }
+
+    .service-card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* =========================================
+       GALERÍA
+    ========================================= */
+    .gallery {
+      padding: 9rem 0;
+    }
+
+    .gallery__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+
+    .gallery__header .ornament {
+      margin: 1.5rem auto;
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 280px;
+      gap: 12px;
+    }
+
+    .gallery__item {
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery__item--tall {
+      grid-row: span 2;
+    }
+
+    .gallery__item--wide {
+      grid-column: span 2;
+    }
+
+    .gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .gallery__item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery__item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 40, 24, 0);
+      transition: background 0.4s ease;
+    }
+
+    .gallery__item:hover .gallery__item-overlay {
+      background: rgba(28, 40, 24, 0.15);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox__img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      line-height: 1;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox__close:hover { opacity: 1; }
+
+    /* =========================================
+       TESTIMONIOS
+    ========================================= */
+    .testimonials {
+      padding: 9rem 0;
+      background: var(--color-cream);
+    }
+
+    .testimonials__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .testimonials__ratings {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-bottom: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .rating-badge {
+      text-align: center;
+      padding: 1.5rem 2.5rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+    }
+
+    .rating-badge__score {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: var(--color-green-dark);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .rating-badge__stars {
+      color: var(--color-green-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .rating-badge__source {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--color-white);
+      padding: 2.5rem;
+      border-left: 2px solid var(--color-green-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .testimonial-card__text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-text);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .testimonial-card__name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-green-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-card__platform {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    /* =========================================
+       CTA
+    ========================================= */
+    .cta {
+      position: relative;
+      padding: 11rem 0;
+      overflow: hidden;
+    }
+
+    .cta__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .cta__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .cta__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(28, 50, 28, 0.82) 0%, rgba(61, 90, 62, 0.72) 100%);
+      z-index: 1;
+    }
+
+    .cta__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .cta__content .section-label {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .cta__content h2 {
+      color: var(--color-white);
+      margin-bottom: 1.5rem;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .cta__content p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================================
+       CONTACTO
+    ========================================= */
+    .contact {
+      padding: 9rem 0;
+    }
+
+    .contact__header {
+      text-align: center;
+      max-width: 550px;
+      margin: 0 auto 5rem;
+    }
+
+    .contact__header .ornament { margin: 1.5rem auto; }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact__info {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .contact__item__label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-green);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact__item__value {
+      font-size: 1.05rem;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    .contact__item__value a {
+      color: var(--color-green-dark);
+      transition: color 0.2s;
+    }
+
+    .contact__item__value a:hover {
+      color: var(--color-green);
+    }
+
+    .contact__schedule {
+      background: var(--color-cream);
+      padding: 2rem;
+    }
+
+    .contact__schedule-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.92rem;
+    }
+
+    .contact__schedule-row:last-child { border-bottom: none; }
+
+    .contact__schedule-day { color: var(--color-text-muted); }
+    .contact__schedule-time { font-weight: 500; color: var(--color-green-dark); }
+
+    .contact__whatsapp {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--color-green-dark);
+      color: var(--color-white);
+      padding: 1rem 1.75rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.3s ease;
+      width: fit-content;
+    }
+
+    .contact__whatsapp:hover {
+      background: var(--color-green);
+      transform: translateY(-2px);
+    }
+
+    .contact__whatsapp svg {
+      flex-shrink: 0;
+    }
+
+    .contact__map {
+      position: relative;
+    }
+
+    .contact__map iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      display: block;
+      filter: grayscale(20%) contrast(1.02);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .footer {
+      background: var(--color-green-dark);
+      color: rgba(255,255,255,0.75);
+      padding: 5rem 0 3rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer__brand .footer__logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--color-white);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer__brand p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      max-width: 280px;
+    }
+
+    .footer__col-title {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .footer__col p,
+    .footer__col a {
+      font-size: 0.88rem;
+      line-height: 2;
+      display: block;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.2s;
+    }
+
+    .footer__col a:hover {
+      color: var(--color-white);
+    }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer__bottom p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* WhatsApp flotante */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 900;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    /* =========================================
+       KEYFRAMES
+    ========================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1024px) {
+      .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery__grid {
+        grid-auto-rows: 240px;
+      }
+
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 6rem 0; }
+      .about { padding: 6rem 0; }
+      .services { padding: 6rem 0; }
+      .gallery { padding: 6rem 0; }
+      .testimonials { padding: 6rem 0; }
+      .cta { padding: 8rem 0; }
+      .contact { padding: 6rem 0; }
+
+      .navbar__nav { display: none; }
+      .navbar__menu-btn { display: flex; }
+
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about__text { padding-right: 0; }
+
+      .about__image-accent { display: none; }
+
+      .stats__grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .stats__item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+        padding: 2rem 1rem;
+      }
+
+      .stats__item:last-child { border-bottom: none; }
+
+      .services__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+      }
+
+      .gallery__item--wide {
+        grid-column: span 1;
+      }
+
+      .testimonials__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials__ratings {
+        gap: 1.5rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero__content {
+        padding-bottom: 5rem;
+      }
+
+      .hero__scroll {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 1.25rem; }
+
+      .gallery__grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
+
+      .gallery__item--tall,
+      .gallery__item--wide {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .hero__actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       NAVBAR
+  ========================================= -->
+  <header>
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegacion principal">
+      <a href="#inicio" class="navbar__logo" aria-label="La Floristería de Valentina - Inicio">
+        La Floristería de Valentina
+      </a>
+
+      <ul class="navbar__nav" role="list">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <button class="navbar__menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile nav -->
+  <div class="navbar__mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <button class="navbar__mobile-close" id="menuClose" aria-label="Cerrar menú">&times;</button>
+    <a href="#nosotros"  onclick="closeMobileMenu()">Nosotros</a>
+    <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+    <a href="#galeria"   onclick="closeMobileMenu()">Galería</a>
+    <a href="#opiniones" onclick="closeMobileMenu()">Opiniones</a>
+    <a href="#contacto"  onclick="closeMobileMenu()">Contacto</a>
+  </div>
+
+  <!-- =========================================
+       HERO
+  ========================================= -->
+  <section class="hero" id="inicio" aria-label="Sección principal">
+    <div class="hero__bg">
+      <img
+        src="img/hero.jpg"
+        alt="Decoración floral para boda en Elche realizada por La Floristería de Valentina"
+        id="heroBgImg"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content container">
+      <span class="hero__eyebrow">Floristería en Elche, Alicante</span>
+      <h1 class="hero__title">Flores que hacen únicos tus momentos especiales</h1>
+      <p class="hero__subtitle">Ramos personalizados y decoración floral para bodas y eventos en Elche</p>
+      <div class="hero__actions">
+        <a href="#contacto" class="btn btn--primary" id="hero-cta-primary">Solicitar presupuesto</a>
+        <a href="#galeria" class="btn btn--outline" id="hero-cta-secondary">Ver nuestros trabajos</a>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SOBRE NOSOTROS
+  ========================================= -->
+  <section class="about" id="nosotros" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about__grid">
+
+        <div class="about__text">
+          <span class="section-label animate">Sobre nosotros</span>
+          <h2 id="about-title" class="animate animate-delay-1">La Floristería&nbsp;<br>de Valentina</h2>
+          <span class="ornament animate animate-delay-2"></span>
+          <p class="animate animate-delay-3">
+            Floristería en Elche especializada en ramos y decoración floral para eventos. En La Floristería de Valentina creamos arreglos florales únicos para cada ocasión. Diseñamos ramos personalizados y decoraciones florales que aportan elegancia y estilo a momentos especiales.
+          </p>
+          <p class="animate animate-delay-4">
+            Trabajamos con flores frescas, preservadas y plantas decorativas, ofreciendo soluciones adaptadas a cada cliente y evento.
+          </p>
+          <a href="#contacto" class="btn btn--outline-dark animate animate-delay-5" id="about-cta">Solicitar presupuesto</a>
+        </div>
+
+        <div class="about__image animate animate-delay-2">
+          <div class="about__image-frame">
+            <img
+              src="img/about.jpg"
+              alt="Ramo artesanal de flores frescas creado por La Floristería de Valentina en Elche"
+              loading="lazy"
+            />
+          </div>
+          <span class="about__image-accent" aria-hidden="true"></span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       STATS BAR
+  ========================================= -->
+  <div class="stats" aria-label="Valoraciones y estadísticas">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stats__item animate">
+          <span class="stats__number">4,9/5</span>
+          <span class="stats__label">en Bodas.net &mdash; 113 opiniones</span>
+        </div>
+        <div class="stats__item animate animate-delay-2">
+          <span class="stats__number">4/5</span>
+          <span class="stats__label">en Google &mdash; 28 reseñas</span>
+        </div>
+        <div class="stats__item animate animate-delay-3">
+          <span class="stats__number">24/7</span>
+          <span class="stats__label">Atención y respuesta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       SERVICIOS
+  ========================================= -->
+  <section class="services" id="servicios" aria-labelledby="services-title">
+    <div class="container">
+
+      <div class="services__header">
+        <span class="section-label animate">Productos y Servicios</span>
+        <h2 id="services-title" class="animate animate-delay-1">Todo lo que puedes crear con flores</h2>
+        <span class="ornament animate animate-delay-2"></span>
+        <p class="animate animate-delay-3" style="font-size: 1rem; color: var(--color-text-muted);">
+          Ofrecemos una amplia variedad de productos y servicios florales diseñados para adaptarse a cada necesidad.
+        </p>
+      </div>
+
+      <div class="services__grid">
+
+        <article class="service-card animate">
+          <span class="service-card__number">01</span>
+          <h3>Flores y Plantas</h3>
+          <ul>
+            <li>Ramos y bouquets de flores frescas</li>
+            <li>Centros y cestas florales</li>
+            <li>Plantas naturales y artificiales</li>
+            <li>Flores secas y preservadas</li>
+            <li>Bonsáis</li>
+            <li>Centros ikebana</li>
+          </ul>
+        </article>
+
+        <article class="service-card animate animate-delay-2">
+          <span class="service-card__number">02</span>
+          <h3>Decoración para Eventos</h3>
+          <ul>
+            <li>Decoración floral para bodas</li>
+            <li>Decoración para bautizos y comuniones</li>
+            <li>Decoración para cumpleaños y eventos</li>
+            <li>Ornamentación para reuniones corporativas</li>
+            <li>Pulseras y tocados de flores</li>
+            <li>Complementos florales</li>
+          </ul>
+        </article>
+
+        <article class="service-card animate animate-delay-3">
+          <span class="service-card__number">03</span>
+          <h3>Servicios Adicionales</h3>
+          <ul>
+            <li>Servicio a domicilio</li>
+            <li>Recogida en tienda</li>
+            <li>Entrega el mismo día</li>
+            <li>Envíos programados</li>
+            <li>Servicio Interflora</li>
+            <li>Asesoramiento en decoración y estilos</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       GALERÍA
+  ========================================= -->
+  <section class="gallery" id="galeria" aria-labelledby="gallery-title">
+    <div class="container">
+
+      <div class="gallery__header">
+        <span class="section-label animate">Galería</span>
+        <h2 id="gallery-title" class="animate animate-delay-1">Nuestros trabajos</h2>
+        <span class="ornament animate animate-delay-2"></span>
+        <p class="animate animate-delay-3" style="font-size: 1rem; color: var(--color-text-muted);">
+          Cada arreglo es una creación única. Aquí encontrarás algunas de nuestras composiciones más especiales.
+        </p>
+      </div>
+
+      <div class="gallery__grid" role="list" aria-label="Galería de trabajos florales">
+
+        <div class="gallery__item gallery__item--tall animate" role="listitem">
+          <img src="img/gallery-01.jpg" alt="Composición floral artesanal para evento en Elche" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" role="listitem">
+          <img src="img/gallery-02.jpg" alt="Ramo de flores frescas personalizadas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" role="listitem">
+          <img src="img/gallery-03.jpg" alt="Decoración floral para boda en Elche" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" role="listitem">
+          <img src="img/gallery-04.jpg" alt="Centro floral ikebana artesanal" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" role="listitem">
+          <img src="img/gallery-05.jpg" alt="Arreglo floral para celebración especial" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" role="listitem">
+          <img src="img/gallery-06.jpg" alt="Bouquet nupcial creado en La Floristería de Valentina" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" role="listitem">
+          <img src="img/gallery-07.jpg" alt="Decoración floral de mesa para boda en Alicante" loading="lazy" style="object-position: center 60%;" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" role="listitem">
+          <img src="img/gallery-08.jpg" alt="Ramo artístico con flores preservadas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" role="listitem">
+          <img src="img/gallery-09.jpg" alt="Flores para evento social en Elche" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" role="listitem">
+          <img src="img/gallery-10.jpg" alt="Composición floral para bautizo o comunión" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" role="listitem">
+          <img src="img/gallery-11.jpg" alt="Centro floral minimalista para decoración" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" role="listitem">
+          <img src="img/gallery-12.jpg" alt="Trabajo floral artesanal de La Floristería de Valentina" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" role="listitem">
+          <img src="img/gallery-13.jpg" alt="Ramo personalizado con flores de temporada" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" role="listitem">
+          <img src="img/gallery-14.jpg" alt="Decoración floral artesanal para evento en Elche" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img src="" alt="" class="lightbox__img" id="lightboxImg" />
+  </div>
+
+  <!-- =========================================
+       TESTIMONIOS
+  ========================================= -->
+  <section class="testimonials" id="opiniones" aria-labelledby="testimonials-title">
+    <div class="container">
+
+      <div class="testimonials__header">
+        <span class="section-label animate">Opiniones</span>
+        <h2 id="testimonials-title" class="animate animate-delay-1">Lo que dicen nuestros clientes</h2>
+        <span class="ornament animate animate-delay-2" style="margin: 1.5rem auto;"></span>
+        <p class="animate animate-delay-3" style="font-size: 1rem; color: var(--color-text-muted); margin-bottom: 3.5rem;">
+          Nuestros clientes destacan especialmente la creatividad, el trato cercano y la calidad del trabajo realizado.
+        </p>
+      </div>
+
+      <div class="testimonials__ratings animate">
+        <div class="rating-badge">
+          <span class="rating-badge__score">4,9 / 5</span>
+          <span class="rating-badge__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="rating-badge__source">Bodas.net &mdash; 113 opiniones</span>
+        </div>
+        <div class="rating-badge animate animate-delay-2">
+          <span class="rating-badge__score">4 / 5</span>
+          <span class="rating-badge__stars">&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="rating-badge__source">Google &mdash; 28 reseñas</span>
+        </div>
+      </div>
+
+      <div class="testimonials__grid">
+
+        <blockquote class="testimonial-card animate">
+          <p class="testimonial-card__text">"La contratamos para la decoración de nuestra boda y fue espectacular. Un amor de persona, resolutiva, atenta y con mucha imaginación."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Jorge Cruañes Vilas</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-1">
+          <p class="testimonial-card__text">"Desde la primera visita confiamos plenamente. Captó nuestro estilo desde el primer momento. Es una profesional como la copa de un pino."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Ricardo Balmaseda</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-2">
+          <p class="testimonial-card__text">"La mejor elección. Supo darle forma a mis ideas y creó un ramo aún mejor que en mis sueños."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Marta</span>
+            <span class="testimonial-card__platform">Bodas.net</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-3">
+          <p class="testimonial-card__text">"Puro arte. Supo exactamente lo que buscaba y el resultado fue un sueño hecho realidad."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Paloma</span>
+            <span class="testimonial-card__platform">Bodas.net</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-1">
+          <p class="testimonial-card__text">"Acertó de pleno con lo que queríamos, creando el ambiente y estilo que deseábamos."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Juan Carlos López Ferrer</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-2">
+          <p class="testimonial-card__text">"Todo precioso, tiene mucho gusto y cuidó cada detalle."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Sonia</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-3">
+          <p class="testimonial-card__text">"10/10 todo espectacular: trato al cliente, rapidez y precio."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Toni Aledo</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card animate animate-delay-4">
+          <p class="testimonial-card__text">"Nos llevó la decoración de nuestra boda y quedó precioso. Gran profesional."</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">Fátima Martínez Candela</span>
+            <span class="testimonial-card__platform">Google</span>
+          </footer>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CTA
+  ========================================= -->
+  <section class="cta" aria-label="Llamada a la acción">
+    <div class="cta__bg" aria-hidden="true">
+      <img
+        src="img/cta-bg.jpg"
+        alt=""
+        loading="lazy"
+      />
+    </div>
+    <div class="cta__overlay" aria-hidden="true"></div>
+    <div class="cta__content">
+      <span class="section-label animate">Tu momento especial</span>
+      <h2 class="animate animate-delay-1">Cuéntanos tu idea y crearemos algo único para ti</h2>
+      <p class="animate animate-delay-2">
+        Desde ramos de novia hasta decoraciones completas para eventos. Tu visión, nuestra pasión.
+      </p>
+      <a href="#contacto" class="btn btn--white animate animate-delay-3" id="cta-main-btn">Solicitar presupuesto</a>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CONTACTO
+  ========================================= -->
+  <section class="contact" id="contacto" aria-labelledby="contact-title">
+    <div class="container">
+
+      <div class="contact__header">
+        <span class="section-label animate">Contacto</span>
+        <h2 id="contact-title" class="animate animate-delay-1">Estamos en Elche, cerca de ti</h2>
+        <span class="ornament animate animate-delay-2"></span>
+      </div>
+
+      <div class="contact__grid">
+
+        <div class="contact__info">
+
+          <div class="animate">
+            <span class="contact__item__label">Dirección</span>
+            <span class="contact__item__value">
+              Calle Juan Sansano Ibarra, 29<br>
+              03205 Elche (Alicante)
+            </span>
+          </div>
+
+          <div class="animate animate-delay-1">
+            <span class="contact__item__label">Teléfono</span>
+            <span class="contact__item__value">
+              <a href="tel:+34635461651" id="contact-phone">635 46 16 51</a>
+            </span>
+          </div>
+
+          <div class="animate animate-delay-2">
+            <span class="contact__item__label">Correo electrónico</span>
+            <span class="contact__item__value">
+              <a href="mailto:info@lafloristeriadevalentina.com" id="contact-email">info@lafloristeriadevalentina.com</a>
+            </span>
+          </div>
+
+          <div class="animate animate-delay-3">
+            <span class="contact__item__label">Horario</span>
+            <div class="contact__schedule">
+              <div class="contact__schedule-row">
+                <span class="contact__schedule-day">Lunes a Viernes</span>
+                <span class="contact__schedule-time">9:30 &ndash; 13:30</span>
+              </div>
+              <div class="contact__schedule-row">
+                <span class="contact__schedule-day">Sábado</span>
+                <span class="contact__schedule-time">Cerrado</span>
+              </div>
+              <div class="contact__schedule-row">
+                <span class="contact__schedule-day">Domingo</span>
+                <span class="contact__schedule-time">Cerrado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate animate-delay-4">
+            <a
+              href="https://wa.me/34635461651?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto"
+              class="contact__whatsapp"
+              id="contact-whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contactar por WhatsApp"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.49"/>
+              </svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+
+        </div>
+
+        <div class="contact__map animate animate-delay-2">
+          <iframe
+            title="Ubicación de La Floristería de Valentina en Elche"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.478!2d-0.69963!3d38.26782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd623600000000001%3A0x0!2sCalle%20Juan%20Sansano%20Ibarra%2C%2029%2C%2003205%20Elx%2C%20Alicante%2C%20Spain!5e0!3m2!1ses!2ses!4v1713520000000!5m2!1ses!2ses"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label="Mapa con la ubicación de La Floristería de Valentina en Elche"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <span class="footer__logo">La Floristería de Valentina</span>
+          <p>Floristería en Elche especializada en ramos personalizados y decoración floral para bodas, eventos y celebraciones en Elche (Alicante).</p>
+        </div>
+
+        <div class="footer__col">
+          <span class="footer__col-title">Contacto</span>
+          <a href="tel:+34635461651">635 46 16 51</a>
+          <a href="mailto:info@lafloristeriadevalentina.com">info@lafloristeriadevalentina.com</a>
+          <p>Calle Juan Sansano Ibarra, 29<br>03205 Elche (Alicante)</p>
+        </div>
+
+        <div class="footer__col">
+          <span class="footer__col-title">Horario</span>
+          <p>Lunes a Viernes<br>9:30 &ndash; 13:30 h</p>
+          <p style="margin-top:0.5rem;">Sábado y Domingo<br>Cerrado</p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2025 La Floristería de Valentina. Todos los derechos reservados.</p>
+        <p>Floristería en Elche, Alicante</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a
+    href="https://wa.me/34635461651?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto"
+    class="whatsapp-float"
+    id="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp con La Floristería de Valentina"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.49"/>
+    </svg>
+  </a>
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================= -->
+  <script>
+    // --- NAVBAR ---
+    const navbar = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose = document.getElementById('menuClose');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      menuBtn.classList.add('open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+
+    menuClose.addEventListener('click', closeMobileMenu);
+
+    // Close mobile menu on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
+    });
+
+    // --- HERO IMAGE ANIMATION ---
+    const heroBgImg = document.getElementById('heroBgImg');
+    if (heroBgImg.complete) {
+      heroBgImg.classList.add('loaded');
+    } else {
+      heroBgImg.addEventListener('load', () => heroBgImg.classList.add('loaded'));
+    }
+
+    // --- SCROLL ANIMATIONS (IntersectionObserver) ---
+    const animateEls = document.querySelectorAll('.animate');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    animateEls.forEach(el => observer.observe(el));
+
+    // --- LIGHTBOX ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const galleryItems = document.querySelectorAll('.gallery__item');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    // --- SMOOTH SCROLL for older browsers ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
