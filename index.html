@@ -6,8 +6,8 @@
 
   <!-- SEO -->
   <title>La Floristería de Valentina | Ramos y Decoración Floral para Bodas en Elche</title>
-  <meta name="description" content="Floristería en Elche especializada en ramos personalizados y decoración floral para bodas, eventos y celebraciones. Servicio a domicilio. Llámanos: 635 46 16 51." />
-  <meta name="keywords" content="floristería Elche, ramos de novia Elche, decoración floral bodas Elche, flores Elche Alicante, floristería Valentina, ramos personalizados Elche" />
+  <meta name="description" content="Floristería en Elche especializada en ramos personalizados y decoración floral para bodas, eventos y celebraciones. Servicio a domicilio. Llmanos: 635 46 16 51." />
+  <meta name="keywords" content="Floristería Elche, ramos de novia Elche, decoración floral bodas Elche, flores Elche Alicante, Floristería Valentina, ramos personalizados Elche" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.lafloristeriadevalentina.com/" />
 
@@ -77,7 +77,7 @@
     }
 
     /* =========================================
-       TIPOGRAFÍA
+       TIPOGRAFA
     ========================================= */
     h1, h2, h3, h4 {
       font-family: var(--font-serif);
@@ -544,7 +544,7 @@
 
     .stats__grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
       text-align: center;
     }
@@ -674,7 +674,7 @@
     }
 
     /* =========================================
-       GALERÍA
+       Galería
     ========================================= */
     .gallery {
       padding: 9rem 0;
@@ -772,6 +772,44 @@
     }
 
     .lightbox__close:hover { opacity: 1; }
+
+    /* Gallery filter buttons */
+    .gallery__filters {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery__filter-btn {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.75rem;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery__filter-btn:hover,
+    .gallery__filter-btn.active {
+      background: var(--color-green-dark);
+      border-color: var(--color-green-dark);
+      color: var(--color-white);
+    }
+
+    .gallery__item {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .gallery__item.is-hidden {
+      display: none;
+    }
 
     /* =========================================
        TESTIMONIOS
@@ -1282,7 +1320,7 @@
         <li><a href="#contacto">Contacto</a></li>
       </ul>
 
-      <button class="navbar__menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <button class="navbar__menu-btn" id="menuBtn" aria-label="Abrir men" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -1377,12 +1415,8 @@
           <span class="stats__label">en Bodas.net &mdash; 113 opiniones</span>
         </div>
         <div class="stats__item animate animate-delay-2">
-          <span class="stats__number">4/5</span>
-          <span class="stats__label">en Google &mdash; 28 reseñas</span>
-        </div>
-        <div class="stats__item animate animate-delay-3">
-          <span class="stats__number">24/7</span>
-          <span class="stats__label">Atención y respuesta</span>
+          <span class="stats__number">4,2/5</span>
+          <span class="stats__label">en Google &mdash; 37 reseñas</span>
         </div>
       </div>
     </div>
@@ -1413,7 +1447,7 @@
             <li>Centros y cestas florales</li>
             <li>Plantas naturales y artificiales</li>
             <li>Flores secas y preservadas</li>
-            <li>Bonsáis</li>
+            <li>Bonsis</li>
             <li>Centros ikebana</li>
           </ul>
         </article>
@@ -1449,7 +1483,7 @@
   </section>
 
   <!-- =========================================
-       GALERÍA
+       Galería
   ========================================= -->
   <section class="gallery" id="galeria" aria-labelledby="gallery-title">
     <div class="container">
@@ -1463,77 +1497,293 @@
         </p>
       </div>
 
-      <div class="gallery__grid" role="list" aria-label="Galería de trabajos florales">
+      <!-- Filtros de categoría -->
+      <div class="gallery__filters animate animate-delay-4" role="group" aria-label="Filtrar galería por categoría" id="gallery-filters-container">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <!-- GALLERY_FILTERS_START -->
+        <button class="gallery__filter-btn active" data-filter="all" id="filter-all">Todo</button>
+        <button class="gallery__filter-btn" data-filter="bodas" id="filter-bodas">Bodas</button>
+        <button class="gallery__filter-btn" data-filter="nuevos" id="filter-nuevos">Nuevos</button>
+        <button class="gallery__filter-btn" data-filter="ramos" id="filter-ramos">Ramos</button>
+        <!-- GALLERY_FILTERS_END -->
 
-        <div class="gallery__item gallery__item--tall animate" role="listitem">
-          <img src="img/gallery-01.jpg" alt="Composición floral artesanal para evento en Elche" loading="lazy" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+
+      <div class="gallery__grid" role="list" aria-label="Galería de trabajos florales" id="gallery-grid-container">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <!-- GALLERY_GRID_START -->
+        <div class="gallery__item gallery__item--tall animate" data-category="bodas" role="listitem">
+          <img src="img/bodas/471550412_18481642477062988_2152001343436964386_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-1" role="listitem">
-          <img src="img/gallery-02.jpg" alt="Ramo de flores frescas personalizadas" loading="lazy" />
+        <div class="gallery__item animate animate-delay-1" data-category="bodas" role="listitem">
+          <img src="img/bodas/572384895_18181690117347808_3859085416986137437_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-2" role="listitem">
-          <img src="img/gallery-03.jpg" alt="Decoración floral para boda en Elche" loading="lazy" />
+        <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
+          <img src="img/bodas/623253671_18066568646239757_121620551145298700_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-1" role="listitem">
-          <img src="img/gallery-04.jpg" alt="Centro floral ikebana artesanal" loading="lazy" />
+        <div class="gallery__item animate animate-delay-3" data-category="bodas" role="listitem">
+          <img src="img/bodas/623964800_18152724412386858_6867757028594770670_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-3" role="listitem">
-          <img src="img/gallery-05.jpg" alt="Arreglo floral para celebración especial" loading="lazy" />
+        <div class="gallery__item animate animate-delay-4" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-01.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-2" role="listitem">
-          <img src="img/gallery-06.jpg" alt="Bouquet nupcial creado en La Floristería de Valentina" loading="lazy" />
+        <div class="gallery__item animate" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-02.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-1" role="listitem">
-          <img src="img/gallery-07.jpg" alt="Decoración floral de mesa para boda en Alicante" loading="lazy" style="object-position: center 60%;" />
+        <div class="gallery__item animate animate-delay-1" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-03.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-4" role="listitem">
-          <img src="img/gallery-08.jpg" alt="Ramo artístico con flores preservadas" loading="lazy" />
+        <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-05.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-2" role="listitem">
-          <img src="img/gallery-09.jpg" alt="Flores para evento social en Elche" loading="lazy" />
+        <div class="gallery__item animate animate-delay-3" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/103 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-3" role="listitem">
-          <img src="img/gallery-10.jpg" alt="Composición floral para bautizo o comunión" loading="lazy" />
+        <div class="gallery__item animate animate-delay-4" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/104 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-1" role="listitem">
-          <img src="img/gallery-11.jpg" alt="Centro floral minimalista para decoración" loading="lazy" />
+        <div class="gallery__item animate" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/105 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-2" role="listitem">
-          <img src="img/gallery-12.jpg" alt="Trabajo floral artesanal de La Floristería de Valentina" loading="lazy" />
+        <div class="gallery__item animate animate-delay-1" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/106 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-3" role="listitem">
-          <img src="img/gallery-13.jpg" alt="Ramo personalizado con flores de temporada" loading="lazy" />
+        <div class="gallery__item animate animate-delay-2" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/107 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-4" role="listitem">
-          <img src="img/gallery-14.jpg" alt="Decoración floral artesanal para evento en Elche" loading="lazy" />
+        <div class="gallery__item animate animate-delay-3" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/109 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/110 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/111 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/112 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/113 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/118 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/292 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/293 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/296 Amalgama Fotografía.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/471550412_18481642477062988_2152001343436964386_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/482249305_1186795306786188_6918582323948918555_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/557025236_18286214893279522_9013843723497831789_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/568056574_18299490724267996_5507757433442133076_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/572384895_18181690117347808_3859085416986137437_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/621446501_18042714026711545_5813374886548685528_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/621809686_18069068543185146_3421056838212057052_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/623253671_18066568646239757_121620551145298700_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/629146057_18312467326248015_879651000102581421_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/629151551_18398081287196363_7120952735423219413_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="nuevos" role="listitem">
+          <img src="img/nuevos/634422073_18533928565071212_317937513322932066_n.jpg" alt="Trabajo floral de la categor&iacute;a nuevos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/557025236_18286214893279522_9013843723497831789_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+          <img src="img/ramos/568056574_18299490724267996_5507757433442133076_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
+          <img src="img/ramos/621809686_18069068543185146_3421056838212057052_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
+          <img src="img/ramos/651043661_18102070030910178_1743377018268923092_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="ramos" role="listitem">
+          <img src="img/ramos/gallery-13.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/gallery-19.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <!-- GALLERY_GRID_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       </div>
     </div>
@@ -1567,9 +1817,9 @@
           <span class="rating-badge__source">Bodas.net &mdash; 113 opiniones</span>
         </div>
         <div class="rating-badge animate animate-delay-2">
-          <span class="rating-badge__score">4 / 5</span>
+          <span class="rating-badge__score">4,2 / 5</span>
           <span class="rating-badge__stars">&#9733;&#9733;&#9733;&#9733;</span>
-          <span class="rating-badge__source">Google &mdash; 28 reseñas</span>
+          <span class="rating-badge__source">Google &mdash; 37 reseñas</span>
         </div>
       </div>
 
@@ -1578,7 +1828,7 @@
         <blockquote class="testimonial-card animate">
           <p class="testimonial-card__text">"La contratamos para la decoración de nuestra boda y fue espectacular. Un amor de persona, resolutiva, atenta y con mucha imaginación."</p>
           <footer class="testimonial-card__author">
-            <span class="testimonial-card__name">Jorge Cruañes Vilas</span>
+            <span class="testimonial-card__name">Jorge Cruaes Vilas</span>
             <span class="testimonial-card__platform">Google</span>
           </footer>
         </blockquote>
@@ -1746,7 +1996,7 @@
             allowfullscreen
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            aria-label="Mapa con la ubicación de La Floristería de Valentina en Elche"
+            aria-label="Mapa con la Ubicación de La Floristería de Valentina en Elche"
           ></iframe>
         </div>
 
@@ -1910,6 +2160,29 @@
       }
     });
 
+    // --- GALLERY FILTER ---
+    const filterBtns = document.querySelectorAll('.gallery__filter-btn');
+    const allGalleryItems = document.querySelectorAll('.gallery__item');
+
+    function filterGallery(category) {
+      allGalleryItems.forEach(item => {
+        const cat = item.dataset.category || 'all';
+        if (category === 'all' || cat === category) {
+          item.classList.remove('is-hidden');
+        } else {
+          item.classList.add('is-hidden');
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterGallery(btn.dataset.filter);
+      });
+    });
+
     // --- SMOOTH SCROLL for older browsers ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', (e) => {
@@ -1924,3 +2197,5 @@
 
 </body>
 </html>
+
+
