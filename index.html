@@ -174,15 +174,39 @@
     }
 
     .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; /* Espacio entre logo y texto */
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 40px; /* Tamaño del logo en el menú */
+      width: auto;
+      transition: filter var(--transition), transform 0.3s ease;
+      /* Al inicio sobre la imagen oscura, hacemos el logo blanco */
+      filter: brightness(0) invert(1);
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-text {
       font-family: var(--font-serif);
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 400;
       color: var(--color-white);
       letter-spacing: 0.02em;
       transition: color var(--transition);
     }
 
-    .navbar.scrolled .navbar__logo {
+    .navbar.scrolled .logo-img {
+      /* Al hacer scroll sobre fondo blanco, recupera su color verde original */
+      filter: none;
+    }
+
+    .navbar.scrolled .logo-text {
       color: var(--color-green-dark);
     }
 
@@ -690,25 +714,40 @@
       margin: 1.5rem auto;
     }
 
+    /* --- Modo SLIDER (por defecto) --- */
+    .gallery-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
     .gallery__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 280px;
-      gap: 12px;
+      display: flex;
+      gap: 16px;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
     }
 
     .gallery__item {
+      flex: 0 0 calc(33.333% - 11px);
+      height: 380px;
       overflow: hidden;
       cursor: pointer;
       position: relative;
+      border-radius: 2px;
     }
 
-    .gallery__item--tall {
-      grid-row: span 2;
+    @media (max-width: 900px) {
+      .gallery__item {
+        flex: 0 0 calc(50% - 8px);
+        height: 300px;
+      }
     }
 
-    .gallery__item--wide {
-      grid-column: span 2;
+    @media (max-width: 560px) {
+      .gallery__item {
+        flex: 0 0 calc(85%);
+        height: 280px;
+      }
     }
 
     .gallery__item img {
@@ -731,6 +770,127 @@
 
     .gallery__item:hover .gallery__item-overlay {
       background: rgba(28, 40, 24, 0.15);
+    }
+
+    /* --- Modo CUADRÍCULA --- */
+    .gallery.is-grid .gallery-viewport {
+      overflow: visible;
+    }
+
+    .gallery.is-grid .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 280px;
+      gap: 12px;
+      transform: none !important;
+      transition: none;
+    }
+
+    .gallery.is-grid .gallery__item {
+      flex: none;
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .gallery.is-grid .gallery__item.gallery__item--tall {
+      grid-row: span 2;
+    }
+
+    .gallery.is-grid .gallery__item.gallery__item--wide {
+      grid-column: span 2;
+    }
+
+    .gallery.is-grid .gallery__item.is-hidden {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery.is-grid .gallery__grid { grid-auto-rows: 220px; }
+    }
+
+    @media (max-width: 768px) {
+      .gallery.is-grid .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+      }
+      .gallery.is-grid .gallery__item.gallery__item--wide {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery.is-grid .gallery__grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
+      .gallery.is-grid .gallery__item.gallery__item--tall {
+        grid-row: span 1;
+      }
+    }
+
+    /* --- Controles galería --- */
+    .gallery__controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .gallery__nav-btn {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      color: var(--color-green-dark);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+
+    .gallery__nav-btn:hover {
+      background: var(--color-green-dark);
+      color: var(--color-white);
+      transform: scale(1.1);
+    }
+
+    .gallery__nav-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gallery.is-grid .gallery__nav-btn {
+      display: none;
+    }
+
+    .gallery__toggle-btn {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      color: var(--color-green-dark);
+      border: 1px solid var(--color-green-dark);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      min-width: 220px;
+    }
+
+    .gallery__toggle-btn:hover {
+      background: var(--color-green-dark);
+      color: var(--color-white);
     }
 
     /* Lightbox */
@@ -1076,6 +1236,183 @@
     }
 
     /* =========================================
+       INSTAGRAM SECTION
+    ========================================= */
+    .instagram-section {
+      padding: 9rem 0;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: var(--color-green-dark);
+    }
+
+    /* Mosaico de fotos de fondo */
+    .instagram-section__photos {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      z-index: 0;
+    }
+
+    .instagram-section__photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.45) saturate(0.7);
+      transition: filter 0.4s ease;
+    }
+
+    /* Overlay verde suave encima del mosaico */
+    .instagram-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(30, 55, 30, 0.82) 0%,
+        rgba(61, 90, 62, 0.75) 50%,
+        rgba(42, 70, 42, 0.85) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Orbes decorativos de fondo */
+    .instagram-section::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(139, 157, 119, 0.12);
+      top: -150px;
+      right: -100px;
+      z-index: 1;
+    }
+
+    .instagram-section__inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .instagram-section__icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .instagram-section__icon:hover {
+      transform: scale(1.08) rotate(-3deg);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .instagram-section__icon svg {
+      width: 38px;
+      height: 38px;
+      fill: white;
+    }
+
+    .instagram-section__eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .instagram-section__handle {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      color: white;
+      display: block;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+
+    .instagram-section__sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 420px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .instagram-section__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--color-white);
+      color: var(--color-green-dark);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.75rem;
+      border-radius: 50px;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      text-decoration: none;
+    }
+
+    .instagram-section__btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+      background: var(--color-cream);
+    }
+
+    .instagram-section__btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--color-green-dark);
+      flex-shrink: 0;
+    }
+
+    .instagram-section__orb {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(139, 157, 119, 0.1);
+      z-index: 1;
+    }
+
+    .instagram-section__orb--1 {
+      width: 300px;
+      height: 300px;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .instagram-section__orb--2 {
+      width: 180px;
+      height: 180px;
+      top: 40px;
+      left: 20%;
+    }
+
+    @media (max-width: 768px) {
+      .instagram-section__photos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+
+    /* =========================================
        FOOTER
     ========================================= */
     .footer {
@@ -1091,12 +1428,25 @@
       margin-bottom: 4rem;
     }
 
-    .footer__brand .footer__logo {
+    .footer__brand-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__brand-header .footer__logo-img {
+      height: 50px;
+      width: auto;
+      /* Como el footer es oscuro, el logo va en blanco */
+      filter: brightness(0) invert(1);
+    }
+
+    .footer__brand-header .footer__logo-text {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       color: var(--color-white);
-      display: block;
-      margin-bottom: 1rem;
+      line-height: 1.2;
     }
 
     .footer__brand p {
@@ -1309,7 +1659,8 @@
   <header>
     <nav class="navbar" id="navbar" role="navigation" aria-label="Navegacion principal">
       <a href="#inicio" class="navbar__logo" aria-label="La Floristería de Valentina - Inicio">
-        La Floristería de Valentina
+        <img src="img/logo.png" alt="" class="logo-img" />
+        <span class="logo-text">La Floristería de Valentina</span>
       </a>
 
       <ul class="navbar__nav" role="list">
@@ -1523,6 +1874,12 @@
         
         
         
+        
+        
+        
+        
+        
+        
         <!-- GALLERY_FILTERS_START -->
         <button class="gallery__filter-btn active" data-filter="all" id="filter-all">Todo</button>
         <button class="gallery__filter-btn" data-filter="bodas" id="filter-bodas">Bodas</button>
@@ -1552,9 +1909,22 @@
 
 
 
+
+
+
+
+
+
       </div>
 
-      <div class="gallery__grid" role="list" aria-label="Galería de trabajos florales" id="gallery-grid-container">
+      <div class="gallery-viewport" id="gallery-viewport">
+        <div class="gallery__grid" role="list" aria-label="Galería de trabajos florales" id="gallery-grid-container">
+        
+        
+        
+        
+        
+        
         
         
         
@@ -1591,61 +1961,196 @@
         </div>
 
         <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
-          <img src="img/bodas/623253671_18066568646239757_121620551145298700_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <img src="img/bodas/619623991_17980309685793317_2475830688611251637_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate animate-delay-3" data-category="bodas" role="listitem">
-          <img src="img/bodas/623964800_18152724412386858_6867757028594770670_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <img src="img/bodas/623253671_18066568646239757_121620551145298700_n (1).jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate animate-delay-4" data-category="bodas" role="listitem">
-          <img src="img/bodas/gallery-01.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <img src="img/bodas/623253671_18066568646239757_121620551145298700_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate" data-category="bodas" role="listitem">
-          <img src="img/bodas/gallery-02.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <img src="img/bodas/623964800_18152724412386858_6867757028594770670_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate animate-delay-1" data-category="bodas" role="listitem">
-          <img src="img/bodas/gallery-03.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <img src="img/bodas/624548759_18104305582799963_3659858000315873291_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
+          <img src="img/bodas/625056882_18173227414384620_7766930288728363708_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="bodas" role="listitem">
+          <img src="img/bodas/625426289_18238852624305937_7975622673785607008_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="bodas" role="listitem">
+          <img src="img/bodas/648691735_17981695523806690_6714298575894697378_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="bodas" role="listitem">
+          <img src="img/bodas/653098933_18069101051642170_5510008467379286845_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="bodas" role="listitem">
+          <img src="img/bodas/653966945_18077838428421741_6895987779951420087_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
+          <img src="img/bodas/654262866_18111436228772974_7638951656609152661_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="bodas" role="listitem">
+          <img src="img/bodas/654499158_18109490641701673_2212650171647962055_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="bodas" role="listitem">
+          <img src="img/bodas/654587645_18063882518667320_3214883918156421415_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="bodas" role="listitem">
+          <img src="img/bodas/655267149_18177326269381338_7527147047151046982_n.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-01.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-02.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="bodas" role="listitem">
+          <img src="img/bodas/gallery-03.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="bodas" role="listitem">
           <img src="img/bodas/gallery-05.jpg" alt="Trabajo floral de la categor&iacute;a bodas" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
           <img src="img/ramos/557025236_18286214893279522_9013843723497831789_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
           <img src="img/ramos/568056574_18299490724267996_5507757433442133076_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery__item animate" data-category="ramos" role="listitem">
-          <img src="img/ramos/621809686_18069068543185146_3421056838212057052_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
-          <div class="gallery__item-overlay" aria-hidden="true"></div>
-        </div>
-
-        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
-          <img src="img/ramos/651043661_18102070030910178_1743377018268923092_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
-          <div class="gallery__item-overlay" aria-hidden="true"></div>
-        </div>
-
         <div class="gallery__item animate animate-delay-2" data-category="ramos" role="listitem">
-          <img src="img/ramos/gallery-13.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <img src="img/ramos/619604226_18051930692442679_7710167221133082751_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
 
         <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/620962501_18074034107579484_4343045107610895239_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+          <img src="img/ramos/621510567_18110246236634150_711368844851204334_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
+          <img src="img/ramos/621683525_18071106311142050_8704993267667708295_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
+          <img src="img/ramos/621727653_18053654621401587_7042979121711812107_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="ramos" role="listitem">
+          <img src="img/ramos/621809686_18069068543185146_3421056838212057052_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/624907838_18153287278380174_4761013270066560391_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+          <img src="img/ramos/636993433_18565989163010924_621035128030695452_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
+          <img src="img/ramos/651043661_18102070030910178_1743377018268923092_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
+          <img src="img/ramos/651503857_18068671214643283_4809612307971170711_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="ramos" role="listitem">
+          <img src="img/ramos/653098933_18069101051642170_5510008467379286845_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/653966945_18077838428421741_6895987779951420087_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+          <img src="img/ramos/654262866_18111436228772974_7638951656609152661_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
+          <img src="img/ramos/654499158_18109490641701673_2212650171647962055_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-1" data-category="ramos" role="listitem">
+          <img src="img/ramos/655267149_18177326269381338_7527147047151046982_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-2" data-category="ramos" role="listitem">
+          <img src="img/ramos/655445964_18098166746051389_847690945278587146_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-3" data-category="ramos" role="listitem">
+          <img src="img/ramos/656069903_18103445090305491_2054440593185683580_n.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate animate-delay-4" data-category="ramos" role="listitem">
+          <img src="img/ramos/gallery-13.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
+          <div class="gallery__item-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery__item animate" data-category="ramos" role="listitem">
           <img src="img/ramos/gallery-19.jpg" alt="Trabajo floral de la categor&iacute;a ramos" loading="lazy" />
           <div class="gallery__item-overlay" aria-hidden="true"></div>
         </div>
@@ -1675,6 +2180,23 @@
 
 
 
+
+
+
+
+
+
+        </div>
+      </div>
+
+      <div class="gallery__controls animate animate-delay-4">
+        <button class="gallery__nav-btn" id="gallery-prev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <button class="gallery__toggle-btn" id="gallery-toggle">Ver todas las fotos</button>
+        <button class="gallery__nav-btn" id="gallery-next" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -1895,6 +2417,50 @@
   </section>
 
   <!-- =========================================
+       INSTAGRAM
+  ========================================= -->
+  <section class="instagram-section" aria-label="Seguir en Instagram">
+    <!-- Mosaico de fotos de fondo -->
+    <div class="instagram-section__photos" aria-hidden="true">
+      <img src="img/bodas/gallery-01.jpg" alt="" loading="lazy" />
+      <img src="img/ramos/gallery-13.jpg" alt="" loading="lazy" />
+      <img src="img/bodas/624548759_18104305582799963_3659858000315873291_n.jpg" alt="" loading="lazy" />
+      <img src="img/ramos/621683525_18071106311142050_8704953267667708295_n.jpg" alt="" loading="lazy" />
+    </div>
+
+    <div class="instagram-section__orb instagram-section__orb--1" aria-hidden="true"></div>
+    <div class="instagram-section__orb instagram-section__orb--2" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="instagram-section__inner">
+
+        <a href="https://www.instagram.com/lafloristeriadevalentina/" target="_blank" rel="noopener noreferrer"
+           class="instagram-section__icon" aria-label="Instagram de La Floristería de Valentina">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+        </a>
+
+        <span class="instagram-section__eyebrow animate">Síguenos en Instagram</span>
+        <span class="instagram-section__handle animate animate-delay-1">@lafloristeriadevalentina</span>
+        <p class="instagram-section__sub animate animate-delay-2">
+          Cada día compartimos nuestras creaciones más especiales. Inspírate con nuestros ramos, bodas y decoraciones florales.
+        </p>
+
+        <a href="https://www.instagram.com/lafloristeriadevalentina/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="instagram-section__btn animate animate-delay-3"
+           id="instagram-cta">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Seguir en Instagram
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
        FOOTER
   ========================================= -->
   <footer class="footer" role="contentinfo">
@@ -1902,7 +2468,10 @@
       <div class="footer__grid">
 
         <div class="footer__brand">
-          <span class="footer__logo">La Floristería de Valentina</span>
+          <div class="footer__brand-header">
+            <img src="img/logo.png" alt="" class="footer__logo-img" />
+            <span class="footer__logo-text">La Floristería de<br>Valentina</span>
+          </div>
           <p>Floristería en Elche especializada en ramos personalizados y decoración floral para bodas, eventos y celebraciones en Elche (Alicante).</p>
         </div>
 
@@ -2050,27 +2619,139 @@
       }
     });
 
-    // --- GALLERY FILTER ---
+    // --- GALLERY FILTER & CAROUSEL ---
     const filterBtns = document.querySelectorAll('.gallery__filter-btn');
     const allGalleryItems = document.querySelectorAll('.gallery__item');
+    const gallerySection = document.getElementById('galeria');
+    const galleryGrid = document.getElementById('gallery-grid-container');
+    const galleryViewport = document.getElementById('gallery-viewport');
+    const galleryToggleBtn = document.getElementById('gallery-toggle');
+    const galleryPrevBtn = document.getElementById('gallery-prev');
+    const galleryNextBtn = document.getElementById('gallery-next');
 
-    function filterGallery(category) {
-      allGalleryItems.forEach(item => {
-        const cat = item.dataset.category || 'all';
-        if (category === 'all' || cat === category) {
-          item.classList.remove('is-hidden');
-        } else {
-          item.classList.add('is-hidden');
-        }
-      });
+    let isGridMode = false;
+    let carouselOffset = 0;
+    let activeCategory = 'all';
+
+    // Get items actually visible in DOM (not display:none)
+    function getVisibleItems() {
+      return Array.from(allGalleryItems).filter(item => item.style.display !== 'none');
     }
 
+    // Calculate slide step: width of first VISIBLE item + gap
+    function getSlideStep() {
+      const item = galleryGrid.querySelector('.gallery__item:not([style*="display: none"]):not([style*="display:none"])');
+      if (!item) return 0;
+      const style = window.getComputedStyle(galleryGrid);
+      const gap = parseFloat(style.gap) || 16;
+      return item.offsetWidth + gap;
+    }
+
+    // How many items fit in viewport at once
+    function getVisibleCount() {
+      const vw = galleryViewport.offsetWidth;
+      const step = getSlideStep();
+      if (!step) return 3;
+      return Math.max(1, Math.round(vw / step));
+    }
+
+    // Move carousel
+    function moveTo(offset) {
+      const items = getVisibleItems();
+      const step = getSlideStep();
+      const maxOffset = Math.max(0, (items.length - getVisibleCount()) * step);
+      carouselOffset = Math.max(0, Math.min(offset, maxOffset));
+      galleryGrid.style.transform = `translateX(-${carouselOffset}px)`;
+    }
+
+    // Apply filter - show/hide items
+    function applyFilter(category) {
+      activeCategory = category;
+      carouselOffset = 0;
+
+      allGalleryItems.forEach(item => {
+        const cat = item.dataset.category || 'all';
+        const show = category === 'all' || cat === category;
+        if (isGridMode) {
+          item.classList.toggle('is-hidden', !show);
+          item.style.display = show ? '' : 'none';
+        } else {
+          // In slider: hide via opacity and width so carousel still flows
+          item.style.display = show ? '' : 'none';
+        }
+      });
+
+      if (!isGridMode) {
+        galleryGrid.style.transform = 'translateX(0)';
+      }
+    }
+
+    // Filter buttons
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        filterGallery(btn.dataset.filter);
+        applyFilter(btn.dataset.filter);
       });
+    });
+
+    // Prev / Next
+    galleryPrevBtn.addEventListener('click', () => {
+      moveTo(carouselOffset - getSlideStep());
+    });
+
+    galleryNextBtn.addEventListener('click', () => {
+      moveTo(carouselOffset + getSlideStep());
+    });
+
+    // Drag / Touch support for carousel
+    let dragStart = null;
+    galleryGrid.addEventListener('mousedown', e => { dragStart = e.clientX; });
+    galleryGrid.addEventListener('touchstart', e => { dragStart = e.touches[0].clientX; }, { passive: true });
+    galleryGrid.addEventListener('mouseup', e => {
+      if (dragStart === null || isGridMode) return;
+      const diff = dragStart - e.clientX;
+      if (Math.abs(diff) > 40) moveTo(carouselOffset + diff);
+      dragStart = null;
+    });
+    galleryGrid.addEventListener('touchend', e => {
+      if (dragStart === null || isGridMode) return;
+      const diff = dragStart - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) moveTo(carouselOffset + diff);
+      dragStart = null;
+    });
+
+    // Toggle: Slider <-> Grid
+    galleryToggleBtn.addEventListener('click', () => {
+      isGridMode = !isGridMode;
+
+      if (isGridMode) {
+        // GRID MODE
+        gallerySection.classList.add('is-grid');
+        galleryGrid.style.transform = 'none';
+        galleryGrid.style.transition = 'none';
+        // Show all items of active category
+        allGalleryItems.forEach(item => {
+          const cat = item.dataset.category || 'all';
+          const show = activeCategory === 'all' || cat === activeCategory;
+          item.classList.toggle('is-hidden', !show);
+          item.style.display = show ? '' : 'none';
+        });
+        galleryToggleBtn.textContent = 'Ver en slider';
+      } else {
+        // SLIDER MODE
+        gallerySection.classList.remove('is-grid');
+        galleryGrid.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        carouselOffset = 0;
+        allGalleryItems.forEach(item => {
+          const cat = item.dataset.category || 'all';
+          const show = activeCategory === 'all' || cat === activeCategory;
+          item.classList.remove('is-hidden');
+          item.style.display = show ? '' : 'none';
+        });
+        galleryGrid.style.transform = 'translateX(0)';
+        galleryToggleBtn.textContent = 'Ver todas las fotos';
+      }
     });
 
     // --- SMOOTH SCROLL for older browsers ---
@@ -2084,7 +2765,6 @@
       });
     });
   </script>
-
 </body>
 </html>
 
